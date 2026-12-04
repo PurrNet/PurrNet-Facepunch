@@ -37,7 +37,12 @@ echo "Using ${source#"$work/release/"}"
 
 rsync -a --delete \
   --exclude='*.pdb' --exclude='*.pdb.meta' --exclude='.DS_Store' --exclude='LICENSE.Facepunch.md*' \
+  --exclude='/LinuxEditor/' --exclude='/LinuxEditor.meta' \
   "$source/" "$plugins/"
+
+# Upstream only enables the Posix library for the macOS editor, and a plugin's editor setting takes a single OS.
+# LinuxEditor/ holds our own copy of it for the Linux editor; keep it in step with the release.
+cp "$plugins/Facepunch.Steamworks.Posix.dll" "$plugins/LinuxEditor/Facepunch.Steamworks.Posix.dll"
 
 sed -i "s/Facepunch\.Steamworks ${current//./\.}/Facepunch.Steamworks $target/" README.md Assets/PurrNetFacepunch/package.json
 printf '%s\n' "$target" > .facepunch-version

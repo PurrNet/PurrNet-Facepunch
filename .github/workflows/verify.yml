@@ -29,14 +29,6 @@ jobs:
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
           df -h /
 
-      # Upstream only enables the Posix library for the macOS editor; the CI editor runs on Linux.
-      - name: Enable the Posix library in the Linux editor
-        run: |
-          set -euo pipefail
-          meta=Assets/PurrNetFacepunch/Plugins/Facepunch.Steamworks.Posix.dll.meta
-          grep -q "OS: OSX" "$meta"
-          sed -i "s/OS: OSX/OS: Linux/" "$meta"
-
       - name: Restore Library cache
         uses: actions/cache@v4
         with:
