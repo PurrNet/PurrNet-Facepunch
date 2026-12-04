@@ -1,3 +1,10 @@
+## [1.0.1-beta.1](https://github.com/PurrNet/PurrNet-Facepunch/compare/v1.0.0...v1.0.1-beta.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* load Facepunch.Steamworks in Linux editors ([01a27cb](https://github.com/PurrNet/PurrNet-Facepunch/commit/01a27cb980f63f956266b729b5b7a96c30c272ad))
+
 # 1.0.0 (2026-11-12)
 
 
